@@ -1,4 +1,5 @@
 test_that("CoordCartesian", {
+  skip_on_cran()
   skip_if(with_versions(R < "4.4"))
   expect_faithful_ggplot_construction(ggplot2::ggplot() + ggplot2::scale_x_continuous(limits = c(325, 500)))
   expect_faithful_ggplot_construction(ggplot2::ggplot() + ggplot2::coord_cartesian(xlim = c(325, 500)))
@@ -8,6 +9,7 @@ test_that("CoordCartesian", {
 })
 
 test_that("CoordFixed", {
+  skip_on_cran()
   expect_snapshot({
     construct(ggplot2::coord_fixed(ratio = 1))
     construct(ggplot2::coord_fixed(ratio = 5))
@@ -16,12 +18,14 @@ test_that("CoordFixed", {
 })
 
 test_that("CoordFixed <= v3.5.2", {
+  skip_on_cran()
   skip_if_not_installed("ggplot2")
   skip_if(with_versions(ggplot2 > "3.5.2"))
   expect_construct( ggplot2::coord_fixed(xlim = c(15, 30)))
 })
 
 test_that("CoordFixed > v3.5.2", {
+  skip_on_cran()
   # newer version doesn't have a CoordFixed class and this falls back to a regular use of `coord_cartesian()`
   skip_if_not_installed("ggplot2")
   skip_if(with_versions(ggplot2 <= "3.5.2"))
@@ -32,12 +36,14 @@ test_that("CoordFixed > v3.5.2", {
 })
 
 test_that("CoordFlip", {
+  skip_on_cran()
   expect_snapshot({
     construct(ggplot2::coord_flip())
   })
 })
 
 test_that("CoordMap", {
+  skip_on_cran()
   expect_snapshot({
     construct(ggplot2::coord_map())
     construct(ggplot2::coord_map("azequalarea", orientation = c(-36.92, 174.6, 0)))
@@ -48,6 +54,7 @@ test_that("CoordMap", {
 })
 
 test_that("CoordPolar", {
+  skip_on_cran()
   expect_snapshot({
     construct(ggplot2::coord_polar(theta = "y"))
     construct(ggplot2::coord_polar())
@@ -56,6 +63,7 @@ test_that("CoordPolar", {
 })
 
 test_that("CoordSf", {
+  skip_on_cran()
   skip_on_valgrind()
   skip_if(is.na(suppressWarnings(sf::st_crs(4326)$input)))
   expect_snapshot({
@@ -64,6 +72,7 @@ test_that("CoordSf", {
 })
 
 test_that("CoordTrans <= v3.5.2", {
+  skip_on_cran()
   skip_if_not_installed("ggplot2")
   skip_if(with_versions(ggplot2 > "3.5.2"))
   expect_silent({
@@ -73,6 +82,7 @@ test_that("CoordTrans <= v3.5.2", {
 })
 
 test_that("CoordTransform > v3.5.2", {
+  skip_on_cran()
   # newer version doesn't uses CoordTransform and deprecates `coord_trans()`
   # in favor or `coord_transform()`
   skip_if_not_installed("ggplot2")
