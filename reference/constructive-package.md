@@ -29,5 +29,5 @@ Other contributors:
 
 - Jacob Scott <jscott2718@gmail.com> \[contributor\]
 
-- cynkra GmbH <mail@cynkra.com> ([ROR](https://ror.org/0335t7e62))
-  \[funder\]
+- cynkra GmbH <mail@cynkra.com> (ROR: 0335t7e62,
+  `https://ror.org/0335t7e62`) \[funder\]
