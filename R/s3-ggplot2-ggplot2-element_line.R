@@ -39,15 +39,26 @@ opts_ggplot2_element_line <- function(constructor = c("element_line", "next"), .
 
 `repair_attributes_ggplot2::element_line` <- function(x, ...) {
   property_names <- names(attr(s7_class(x),"properties"))
-  .cstr_repair_attributes(
-    x,
-    idiomatic_class = c(
+  if (with_versions(ggplot2 >= "4.0.4")) {
+    idiomatic_class <- c(
+      "ggplot2::element_line",
+      "element_line",
+      "ggplot2::element",
+      "element",
+      "S7_object"
+    )
+  } else {
+    idiomatic_class <- c(
       "ggplot2::element_line",
       "element_line",
       "ggplot2::element",
       "S7_object",
       "element"
-    ),
+    )
+  }
+  .cstr_repair_attributes(
+    x,
+    idiomatic_class = idiomatic_class,
     ignore = c(s7_internal_attrs(), property_names),
     ...
   )

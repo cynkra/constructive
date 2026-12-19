@@ -25,15 +25,26 @@ opts_ggplot2_element_blank <- function(constructor = c("element_blank", "next"),
 
 `repair_attributes_ggplot2::element_blank` <- function(x, ...) {
   property_names <- names(attr(s7_class(x),"properties"))
-  .cstr_repair_attributes(
-    x,
-    idiomatic_class = c(
+  if (with_versions(ggplot2 >= "4.0.4")) {
+    idiomatic_class <- c(
+      "ggplot2::element_blank",
+      "element_blank",
+      "ggplot2::element",
+      "element",
+      "S7_object"
+    )
+  } else {
+    idiomatic_class <- c(
       "ggplot2::element_blank",
       "element_blank",
       "ggplot2::element",
       "S7_object",
       "element"
-    ),
+    )
+  }
+  .cstr_repair_attributes(
+    x,
+    idiomatic_class = idiomatic_class,
     ignore = s7_internal_attrs(),
     ...
   )
