@@ -1,4 +1,5 @@
 test_that("theme", {
+  skip_on_cran()
   skip_if(with_versions(R < "4.3"))
   expect_snapshot({
     construct(ggplot2::theme_bw())
@@ -12,6 +13,7 @@ test_that("theme", {
 })
 
 test_that("theme with `constructor = \"theme\"`", {
+  skip_on_cran()
   skip_if_not_installed("ggplot2")
   # the default constructor guesses complete themes
   code <- construct(ggplot2::theme_bw())
