@@ -34,13 +34,23 @@ opts_ggplot2_element_point <- function(constructor = c("element_point", "next"),
 
 `repair_attributes_ggplot2::element_point` <- function(x, ...) {
   property_names <- names(attr(s7_class(x),"properties"))
-  .cstr_repair_attributes(
-    x,
-    idiomatic_class = c(
+  if (with_versions(ggplot2 >= "4.0.4")) {
+    idiomatic_class <- c(
+      "ggplot2::element_point",
+      "ggplot2::element",
+      "element",
+      "S7_object"
+    )
+  } else {
+    idiomatic_class <- c(
       "ggplot2::element_point",
       "ggplot2::element",
       "S7_object"
-    ),
+    )
+  }
+  .cstr_repair_attributes(
+    x,
+    idiomatic_class = idiomatic_class,
     ignore = c(s7_internal_attrs(), property_names),
     ...
   )
