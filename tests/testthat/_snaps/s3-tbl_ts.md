@@ -104,6 +104,10 @@
         structure(foo = 1)
     Code
       construct(base::`[`(x, 4:1, ))
+    Condition
+      Warning:
+      Current temporal ordering may yield unexpected results.
+      i Suggest to sort by `k`, `t` first.
     Output
       tibble::tibble(
         k = rep(c("b", "a"), each = 2L),
@@ -114,7 +118,7 @@
           key = tibble::tibble(k = c("a", "b"), vctrs::list_of(3:4, 1:2, .ptype = integer(0))) |>
             structure(names = c("k", ".rows"), .drop = TRUE),
           index = "t" |>
-            structure(ordered = TRUE),
+            structure(ordered = FALSE),
           index2 = "t",
           interval = vctrs::new_rcrd(
             list(
